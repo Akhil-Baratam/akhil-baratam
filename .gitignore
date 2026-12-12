@@ -1,12 +1,3 @@
 node_modules
-.next
-out
-.vercel
-tsconfig.tsbuildinfo
-.env*.local
-next-env.d.ts
+dist
 .DS_Store
-
-# Local agent tooling, not part of the site
-.claude/
-skills-lock.json

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · Akhil Baratam</title>
+<meta name="claude:search" content="The projects page of a DevOps engineer's portfolio. Five infrastructure projects, each with an animated architecture diagram that draws itself as you scroll and then shows traffic flowing between cloud services: per pull request test environments on Kubernetes, a production AWS platform in progress, GitOps on GKE and EKS, and a Snyk to Jira to Teams security automation. Dark teal with coral and mint accents.">
+<meta name="description" content="Projects by Akhil Baratam, DevOps engineer: per-PR isolated environments on EKS, a production AWS platform in Terraform, GitOps on GKE and EKS with Argo CD, and a Snyk to Jira security automation. Each with an interactive architecture map.">
+<meta name="author" content="Akhil Baratam">
+<meta name="theme-color" content="#04161a">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://akhil-baratam.vercel.app/projects.html">
+<meta property="og:url" content="https://akhil-baratam.vercel.app/projects.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Projects · Akhil Baratam">
+<meta property="og:description" content="Five infrastructure projects, each with an architecture map that builds itself and carries live-looking traffic.">
+<meta property="og:image" content="https://akhil-baratam.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Projects · Akhil Baratam">
+<meta name="twitter:description" content="Five infrastructure projects, each with an architecture map that builds itself and carries live-looking traffic.">
+<meta name="twitter:image" content="https://akhil-baratam.vercel.app/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/unbounded-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"Projects · Akhil Baratam","author":{"@type":"Person","name":"Akhil Baratam","jobTitle":"DevOps Engineer","sameAs":["https://linkedin.com/in/akhil-baratam","https://github.com/Akhil-Baratam"]},"hasPart":[{"@type":"SoftwareSourceCode","name":"Cinemates on GKE","codeRepository":"https://github.com/Akhil-Baratam/gcp-tf-infra"},{"@type":"SoftwareSourceCode","name":"Healthcare portal on EKS","codeRepository":"https://github.com/Akhil-Baratam/aws-tf-infra"},{"@type":"SoftwareSourceCode","name":"Snyk to Jira to Teams automation","codeRepository":"https://github.com/Akhil-Baratam/snyk-automation"}]}
+</script>
+</head>
+<body class="pp">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span></span></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bg-fallback" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="logo" href="./index.html" aria-label="ab, Akhil Baratam, home"><span>ab</span></a>
+  <nav aria-label="Site">
+    <a href="./index.html">Home</a>
+    <a href="./index.html#work">Experience</a>
+    <a href="./projects.html" class="active" aria-current="page">Projects</a>
+    <a href="./index.html#stack">Stack</a>
+  </nav>
+  <a class="btn btn-sm magnetic" href="./index.html#contact">Contact</a>
+</header>
+
+<main id="main">
+  <section class="hero phero" id="top" data-shape="0">
+    <div class="wrap hero-in">
+      <p class="kicker reveal"><span class="dot"></span> Projects</p>
+      <h1 class="split">Things I build and run.</h1>
+      <p class="lede reveal">Five projects, from a system my team uses every day to the platform I'm building next. Each map draws itself as you scroll, then shows how traffic and changes move through it.</p>
+      <ul class="legend reveal" aria-label="Map colours">
+        <li class="k-edge">Edge and security</li><li class="k-net">Network and scaling</li><li class="k-app">Apps</li><li class="k-data">Data</li><li class="k-ops">Cloud services</li><li class="k-ci">CI/CD</li><li class="k-ext">Outside services</li><li class="k-plan">Planned</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="plist">
+    <nav class="pidx" aria-label="Projects on this page"><div class="pidx-in"><a href="#isoenv"><span>01</span> isoenv</a><a href="#platform"><span>02</span> AWS production platform</a><a href="#gke"><span>03</span> Cinemates on GKE</a><a href="#eks"><span>04</span> Healthcare portal on EKS</a><a href="#snyk"><span>05</span> Snyk to Jira to Teams</a></div></nav>
+    <div class="wrap">
+    <section class="proj" id="isoenv" data-shape="1" aria-labelledby="isoenv-h">
+      <div class="proj-head">
+        <div>
+          <p class="proj-n"><span>01</span> isoenv <em class="st st-live">In daily use at Datavedam</em></p>
+          <h2 class="split" id="isoenv-h">A full test environment for every pull request.</h2>
+        </div>
+        <div class="proj-text">
+          <p class="reveal">Developers used to share one dev environment and step on each other. isoenv gives each pull request its own namespace in the dev cluster, with the changed services, their dependencies, test databases and AWS emulators, then cleans it all up when it expires. I co-built it and run it.</p>
+          <div class="chips reveal"><span>Jenkins</span><span>Bitbucket</span><span>Argo Workflows</span><span>Terraform</span><span>EKS</span><span>IRSA</span><span>Karpenter</span><span>Python</span></div>
+          <div class="reveal"><p class="note">Internal work project, so there is no public repo.</p></div>
+        </div>
+      </div>
+      <ul class="facts" aria-label="isoenv in numbers"><li><b>~10 min</b><span>from pull request to a ready environment</span></li><li><b>24h</b><span>default lifetime, then a safe clean-up</span></li><li><b>1</b><span>namespace and IAM role per pull request</span></li><li><b>Daily</b><span>used by the dev team</span></li></ul>
+      <div class="map glass" data-map="isoenv">
+        <div class="map-top">
+          <p class="map-t">Architecture <span class="map-meter" aria-hidden="true"></span></p>
+          <div class="map-flows" role="group" aria-label="Show a flow on the isoenv map"></div>
+        </div>
+        <p class="swipe" aria-hidden="true">Swipe to see the whole map →</p>
+        <div class="map-scroll"><svg class="map-svg" role="img" aria-label="Architecture map of isoenv. Every box is a button that explains that piece."></svg></div>
+        <div class="map-foot">
+          <div class="map-info" aria-live="polite"></div>
+          <div class="map-log" aria-hidden="true"><p class="map-log-h">Replay, simplified</p><div class="map-log-view"><div class="map-log-body"></div></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="proj" id="platform" data-shape="2" aria-labelledby="platform-h">
+      <div class="proj-head">
+        <div>
+          <p class="proj-n"><span>02</span> AWS production platform <em class="st st-wip">In progress</em></p>
+          <h2 class="split" id="platform-h">A production-style AWS platform, all in code.</h2>
+        </div>
+        <div class="proj-text">
+          <p class="reveal">Terraform for a production-style setup: a three-zone VPC, ECS Fargate behind one load balancer, DocumentDB in isolated subnets, keys per environment, alarms and backups, with gated deploys to dev and then prod. The code is written and not applied to an AWS account yet. The next layer is advanced monitoring, shown as planned on the map.</p>
+          <div class="chips reveal"><span>Terraform</span><span>ECS Fargate</span><span>DocumentDB</span><span>ALB + WAF</span><span>KMS</span><span>CloudWatch</span><span>AWS Backup</span><span>GitHub Actions</span></div>
+          <div class="reveal"><p class="note">Private repo while it is being built.</p></div>
+        </div>
+      </div>
+      <ul class="facts" aria-label="AWS production platform in numbers"><li><b>3</b><span>availability zones, with database subnets that have no route out</span></li><li><b>7</b><span>Terraform modules, one per concern</span></li><li><b>0</b><span>long-lived CI keys, thanks to OIDC</span></li><li><b>Next</b><span>metrics, logs, tracing and SLO alerts</span></li></ul>
+      <div class="map glass" data-map="platform">
+        <div class="map-top">
+          <p class="map-t">Architecture <span class="map-meter" aria-hidden="true"></span></p>
+          <div class="map-flows" role="group" aria-label="Show a flow on the AWS production platform map"></div>
+        </div>
+        <p class="swipe" aria-hidden="true">Swipe to see the whole map →</p>
+        <div class="map-scroll"><svg class="map-svg" role="img" aria-label="Architecture map of AWS production platform. Every box is a button that explains that piece."></svg></div>
+        <div class="map-foot">
+          <div class="map-info" aria-live="polite"></div>
+          <div class="map-log" aria-hidden="true"><p class="map-log-h">Replay, simplified</p><div class="map-log-view"><div class="map-log-body"></div></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="proj" id="gke" data-shape="3" aria-labelledby="gke-h">
+      <div class="proj-head">
+        <div>
+          <p class="proj-n"><span>03</span> Cinemates on GKE <em class="st st-done">Built</em></p>
+          <h2 class="split" id="gke-h">A real-time social app, shipped to GKE with GitOps.</h2>
+        </div>
+        <div class="proj-text">
+          <p class="reveal">The Cinemates app (React front end, Express and Socket.io back end) on GKE Standard, built entirely in Terraform. GitHub Actions signs in without keys and only bumps an image tag; Argo CD does the rollout. Monitoring and logging come with it.</p>
+          <div class="chips reveal"><span>GKE</span><span>Terraform</span><span>Gateway API</span><span>Argo CD</span><span>Helm</span><span>Prometheus</span><span>Grafana</span><span>Loki</span></div>
+          <div class="reveal"><a class="link" href="https://github.com/Akhil-Baratam/gcp-tf-infra" rel="noopener">gcp-tf-infra on GitHub <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+      <ul class="facts" aria-label="Cinemates on GKE in numbers"><li><b>0</b><span>stored keys in CI, through Workload Identity Federation</span></li><li><b>≤180s</b><span>from a new image tag to a rollout</span></li><li><b>1</b><span>root Argo CD app managing the rest</span></li><li><b>7d</b><span>of Prometheus metrics, plus Loki logs</span></li></ul>
+      <div class="map glass" data-map="gke">
+        <div class="map-top">
+          <p class="map-t">Architecture <span class="map-meter" aria-hidden="true"></span></p>
+          <div class="map-flows" role="group" aria-label="Show a flow on the Cinemates on GKE map"></div>
+        </div>
+        <p class="swipe" aria-hidden="true">Swipe to see the whole map →</p>
+        <div class="map-scroll"><svg class="map-svg" role="img" aria-label="Architecture map of Cinemates on GKE. Every box is a button that explains that piece."></svg></div>
+        <div class="map-foot">
+          <div class="map-info" aria-live="polite"></div>
+          <div class="map-log" aria-hidden="true"><p class="map-log-h">Replay, simplified</p><div class="map-log-view"><div class="map-log-body"></div></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="proj" id="eks" data-shape="4" aria-labelledby="eks-h">
+      <div class="proj-head">
+        <div>
+          <p class="proj-n"><span>04</span> Healthcare portal on EKS <em class="st st-done">Built</em></p>
+          <h2 class="split" id="eks-h">Three Go services and a React portal on EKS.</h2>
+        </div>
+        <div class="proj-text">
+          <p class="reveal">A small healthcare portal: patient, insurance and pricing services in Go, and a React UI that calls them in parallel. EKS and its add-ons are in Terraform, with separate pipelines for every service and for the infrastructure. Argo CD keeps the cluster matched to Git.</p>
+          <div class="chips reveal"><span>EKS</span><span>Terraform</span><span>Argo CD</span><span>Helm</span><span>AWS LB Controller</span><span>ECR</span><span>Go</span><span>React</span></div>
+          <div class="reveal"><a class="link" href="https://github.com/Akhil-Baratam/aws-tf-infra" rel="noopener">aws-tf-infra on GitHub <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+      <ul class="facts" aria-label="Healthcare portal on EKS in numbers"><li><b>6</b><span>GitHub Actions pipelines: 4 for apps, 2 for Terraform</span></li><li><b>1 to 3</b><span>nodes, scaled by Cluster Autoscaler</span></li><li><b>Manual</b><span>Terraform apply, plan on every push</span></li><li><b>1</b><span>public entry point, for Argo CD only</span></li></ul>
+      <div class="map glass" data-map="eks">
+        <div class="map-top">
+          <p class="map-t">Architecture <span class="map-meter" aria-hidden="true"></span></p>
+          <div class="map-flows" role="group" aria-label="Show a flow on the Healthcare portal on EKS map"></div>
+        </div>
+        <p class="swipe" aria-hidden="true">Swipe to see the whole map →</p>
+        <div class="map-scroll"><svg class="map-svg" role="img" aria-label="Architecture map of Healthcare portal on EKS. Every box is a button that explains that piece."></svg></div>
+        <div class="map-foot">
+          <div class="map-info" aria-live="polite"></div>
+          <div class="map-log" aria-hidden="true"><p class="map-log-h">Replay, simplified</p><div class="map-log-view"><div class="map-log-body"></div></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="proj" id="snyk" data-shape="5" aria-labelledby="snyk-h">
+      <div class="proj-head">
+        <div>
+          <p class="proj-n"><span>05</span> Snyk to Jira to Teams <em class="st st-done">Running daily</em></p>
+          <h2 class="split" id="snyk-h">Security findings turned into tickets, every evening.</h2>
+        </div>
+        <div class="proj-text">
+          <p class="reveal">A Python job that replaced a manual routine: check Snyk for repos with Critical or High vulnerabilities, open or update Jira tickets, and post one Teams summary. It runs as an Argo CronWorkflow, and Snyk stays the source of truth.</p>
+          <div class="chips reveal"><span>Python</span><span>Argo Workflows</span><span>Snyk</span><span>Jira</span><span>Microsoft Teams</span><span>GitLab</span><span>EKS spot</span></div>
+          <div class="reveal"><a class="link" href="https://github.com/Akhil-Baratam/snyk-automation" rel="noopener">snyk-automation on GitHub <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+      <ul class="facts" aria-label="Snyk to Jira to Teams in numbers"><li><b>5</b><span>phases, each runnable on its own</span></li><li><b>7:30 PM</b><span>IST, every day</span></li><li><b>0</b><span>tickets ever closed by the bot</span></li><li><b>1</b><span>summary card per run</span></li></ul>
+      <div class="map glass" data-map="snyk">
+        <div class="map-top">
+          <p class="map-t">Architecture <span class="map-meter" aria-hidden="true"></span></p>
+          <div class="map-flows" role="group" aria-label="Show a flow on the Snyk to Jira to Teams map"></div>
+        </div>
+        <p class="swipe" aria-hidden="true">Swipe to see the whole map →</p>
+        <div class="map-scroll"><svg class="map-svg" role="img" aria-label="Architecture map of Snyk to Jira to Teams. Every box is a button that explains that piece."></svg></div>
+        <div class="map-foot">
+          <div class="map-info" aria-live="polite"></div>
+          <div class="map-log" aria-hidden="true"><p class="map-log-h">Replay, simplified</p><div class="map-log-view"><div class="map-log-body"></div></div></div>
+        </div>
+      </div>
+    </section>
+    </div>
+  </div>
+
+  <section class="band contact pend" id="contact" data-shape="0">
+    <div class="wrap">
+      <h2 class="split">Want the details behind a map?</h2>
+      <p class="sub reveal">I'm happy to walk through any of these, including what I'd do differently.</p>
+      <div class="contact-links reveal">
+        <a class="btn magnetic" href="mailto:akhilbaratam.dev@gmail.com">Email me</a>
+        <a class="btn btn-ghost magnetic" href="./index.html">Back to home</a>
+        <a class="btn btn-ghost magnetic" href="https://github.com/Akhil-Baratam" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap"><p>© 2026 Akhil Baratam</p><p>Built with Three.js, GSAP and Vite</p></div></footer>
+
+<script type="module" src="/src/projects.ts"></script>
+</body>
+</html>
