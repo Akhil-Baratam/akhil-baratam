@@ -2,7 +2,8 @@
 
 A two-page portfolio. `index.html` is the home page and `projects.html` holds five projects, each with an
 architecture map (SVG) that draws itself in as you scroll, then plays traffic flows you can switch between.
-Behind both pages, a Three.js cluster of instanced nodes re-forms into a new shape for each section, with GSAP
+Behind both pages, a Three.js network of instanced servers, laptops, databases, routers and containers, cabled
+together with packets running along the links, re-forms into a new shape for each section, with GSAP
 ScrollTrigger and SplitText for scroll choreography and Lenis for smooth scrolling.
 
 ## Run
@@ -29,7 +30,7 @@ and `public/robots.txt` and `public/sitemap.xml`.
 - CSS is inlined into each HTML page at build time; fonts are self-hosted, subset to Latin and preloaded.
 - The 3D scene is a separate chunk, loaded on the first interaction (on desktop also 2.5 s after load), with
   shaders compiled asynchronously. It is skipped on Data Saver, very low-memory devices and without WebGL.
-- Phones get fewer nodes, no link lines and a capped pixel ratio. `prefers-reduced-motion` gets a still 3D
+- Phones get fewer devices, one cable per device, fewer packets and a capped pixel ratio. `prefers-reduced-motion` gets a still 3D
   frame per section and no animation.
 - Rendering pauses when the tab is hidden; map animations pause when the map is off screen.
 

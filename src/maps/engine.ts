@@ -93,7 +93,7 @@ export function mountMap(root: HTMLElement, def: MapDef, opts: { reduce: boolean
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.style.setProperty('--ar', `${W} / ${H}`);
   svg.innerHTML = `
-    <defs><marker id="ah-${def.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7cf2cf"/></marker></defs>
+    <defs><marker id="ah-${def.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5cc8ff"/></marker></defs>
     ${def.zones.map((z) => `<g class="zone z-${z.k} pc" data-id="${z.id}" data-step="${z.step}"><rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="16"/><text x="${z.x + 14}" y="${z.y + 22}">${esc(z.t)}</text></g>`).join('')}
     ${def.edges.map((e) => `<path class="edge pc${e.dash ? ' dash' : ''}" data-id="${e.id}" data-step="${e.step}" d="${geo.get(e.id)}" pathLength="1"${e.arrow === false || e.dash ? '' : ` marker-end="url(#ah-${def.id})"`}/>`).join('')}
     ${labels.join('')}
