@@ -1,11 +1,22 @@
 import './style.css';
 import { initCommon, defer3d, gsap, reduce, $ } from './common';
 
-/* marquee */
+/* stack marquee: tool logos, loaded as their own small chunk just before the section scrolls into view */
 {
-  const tools = ['Kubernetes', 'Terraform', 'AWS', 'ArgoCD', 'Argo Workflows', 'Karpenter', 'Datadog', 'Helm', 'GKE', 'Jenkins', 'GitHub Actions', 'Prometheus', 'Grafana', 'Python', 'Bash'];
-  const t = document.querySelector('.track');
-  if (t) t.innerHTML = [...tools, ...tools].map((x) => `<span>${x}</span>`).join('');
+  const t = document.querySelector<HTMLElement>('.marquee .track');
+  if (t) {
+    const load = () => import('./stack-icons').then(({ stackIcons }) => {
+      const sprite = `<svg class="sprite" aria-hidden="true" focusable="false">${stackIcons.map((x, i) => `<symbol id="lg${i}" viewBox="${x.viewBox}"><path d="${x.path}"/></symbol>`).join('')}</svg>`;
+      const item = (dup: boolean) => (x: (typeof stackIcons)[number], i: number) =>
+        `<li${dup ? ' aria-hidden="true"' : ''} style="--c:${x.color}"><svg role="img" aria-label="${x.label}" fill="currentColor"><title>${x.label}</title><use href="#lg${i}"/></svg></li>`;
+      t.insertAdjacentHTML('beforebegin', sprite);
+      t.innerHTML = stackIcons.map(item(false)).join('') + stackIcons.map(item(true)).join('');
+    });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '800px 0px' });
+      io.observe(t);
+    } else load();
+  }
 }
 
 initCommon();
