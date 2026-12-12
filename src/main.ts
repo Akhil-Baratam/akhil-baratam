@@ -41,7 +41,7 @@ if (!reduce) {
 }
 
 /* 3D formations per section, built from servers, laptops, databases, routers and containers:
-   hero helm wheel, about network globe, experience gear pair, projects cloud, stack network topology, contact knot */
+   hero helm wheel, about network globe, experience gear pair, projects cloud, stack network topology, contact terminal window */
 defer3d([0, 1, 5, 3, 9, 8], (x, m, wide) => {
   const yo = wide ? 0 : -1.1;
   return [

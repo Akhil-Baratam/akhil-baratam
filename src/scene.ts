@@ -53,7 +53,7 @@ function devices(): BufferGeometry[] {
 }
 
 /* ---------- formations, each with the cables between its devices ---------- */
-type Shape = { p: Float32Array; links: Uint16Array; spin?: Float32Array }; // spin: per device, the centre it turns around (x, y) and its speed
+type Shape = { p: Float32Array; links: Uint16Array; spin?: Float32Array; blink?: Uint8Array }; // spin: per device, the centre it turns around (x, y) and its speed
 function shapes(n: number, kind: Uint8Array, k: number): Shape[] {
   const make = (f: (i: number, out: number[]) => void) => {
     const a = new Float32Array(n * 3); const o = [0, 0, 0];
@@ -62,7 +62,7 @@ function shapes(n: number, kind: Uint8Array, k: number): Shape[] {
   };
   const ga = Math.PI * (3 - Math.sqrt(5));
   // shapes drawn as lines: devices are spread evenly along each line, and each cables to the next one on it
-  type Line = { pts: number[][]; closed?: boolean; w?: number; g?: number };
+  type Line = { pts: number[][]; closed?: boolean; w?: number; g?: number; b?: number };
   const along = (lines: Line[]) => {
     const len = lines.map((l) => { let L = 0; const m = l.pts.length; for (let q = 0; q < (l.closed ? m : m - 1); q++) { const a = l.pts[q], b = l.pts[(q + 1) % m]; L += Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]); } return L; });
     const wt = lines.map((l, q) => len[q] * (l.w ?? 1)), tot = wt.reduce((x, y) => x + y, 0);
@@ -125,6 +125,24 @@ function shapes(n: number, kind: Uint8Array, k: number): Shape[] {
     for (let k = 0; k < g.sp; k++) { const a = g.off + (k / g.sp) * TAU + P / 2; gearLines.push({ g: gi, pts: [at(a, g.R * .32), at(a, g.R * .97)] }); }
   });
   const gearShape = along(gearLines);
+  // terminal window: frame, title bar with three dots, prompt lines of "text", and a blinking cursor on the last line
+  const TW = 2.3, THt = 1.55, tl: Line[] = [];
+  const rr = (x0: number, y0: number, x1: number, y1: number, c: number) => { const pts: number[][] = []; const cs = [[x1 - c, y1 - c, 0], [x0 + c, y1 - c, Math.PI / 2], [x0 + c, y0 + c, Math.PI], [x1 - c, y0 + c, Math.PI * 1.5]]; for (const [cx, cy, a0] of cs) for (let k = 0; k <= 4; k++) { const a = a0 + (k / 4) * Math.PI / 2; pts.push([cx + Math.cos(a) * c, cy + Math.sin(a) * c, 0]); } return pts; };
+  tl.push({ closed: true, pts: rr(-TW, -THt, TW, THt, .22) });
+  tl.push({ w: .8, pts: [[-TW, THt - .45, 0], [TW, THt - .45, 0]] });
+  for (let k = 0; k < 3; k++) tl.push({ closed: true, w: 2.4, pts: circle((a) => [-TW + .38 + k * .32 + Math.cos(a) * .09, THt - .23 + Math.sin(a) * .09, 0], 10) });
+  const rows = [[1.1, .5, .7], [.8, 1.3], [.55, .9, .6], []], rx = -TW + .35;
+  rows.forEach((words, r) => {
+    const y = .7 - r * .62;
+    tl.push({ w: 1.6, pts: [[rx, y + .14, 0], [rx + .16, y, 0], [rx, y - .14, 0]] });
+    let x = rx + .42;
+    for (const wd of words) { tl.push({ w: 1.25, pts: [[x, y, 0], [x + wd, y, 0]] }); x += wd + .2; }
+    if (!words.length) { tl.push({ closed: true, w: 1.8, b: 1, pts: [[x, y - .2, 0], [x + .26, y - .2, 0], [x + .26, y + .2, 0], [x, y + .2, 0]] }); tl.push({ w: 1.8, b: 1, pts: [[x + .13, y - .2, 0], [x + .13, y + .2, 0]] }); }
+  });
+  const termShape = along(tl);
+  const blink = new Uint8Array(n);
+  for (let i = 0; i < n; i++) blink[i] = tl[termShape.own[i]].b ? 1 : 0;
+
   const gspin = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) { const g = G[gearLines[gearShape.own[i]].g!]; gspin[i * 3] = g.x; gspin[i * 3 + 2] = g.w; }
   const helix = make((i, o) => {
@@ -148,10 +166,6 @@ function shapes(n: number, kind: Uint8Array, k: number): Shape[] {
   const galaxy = make((i, o) => {
     const arm = i % 3, t = rand() ** .7, a = t * 7 + (arm * TAU) / 3 + (rand() - .5) * .5, R = .3 + t * 3.4;
     o[0] = Math.cos(a) * R; o[1] = (rand() - .5) * .3 * (1.4 - t); o[2] = Math.sin(a) * R;
-  });
-  const knot = make((i, o) => {
-    const t = (i / n) * TAU, r = Math.cos(3 * t) + 2.2, j = () => (rand() - .5) * .42;
-    o[0] = r * Math.cos(2 * t) * .78 + j(); o[1] = r * Math.sin(2 * t) * .78 + j(); o[2] = -Math.sin(3 * t) * .78 + j();
   });
   // ship's helm: rim, hub, seven spokes with handles
   const wheel = make((i, o) => {
@@ -220,9 +234,10 @@ function shapes(n: number, kind: Uint8Array, k: number): Shape[] {
     }
     return Uint16Array.from(out);
   };
-  const list = [wheel, globe.p, helix, cloud, rings, gearShape.p, cube, galaxy, knot];
-  const out: Shape[] = [...list.map((p, q) => ({ p, links: q === 1 ? globe.links : q === 5 ? gearShape.links : link(p) })), { p: topo, links: link(topo, true) }];
+  const list = [wheel, globe.p, helix, cloud, rings, gearShape.p, cube, galaxy, termShape.p];
+  const out: Shape[] = [...list.map((p, q) => ({ p, links: q === 1 ? globe.links : q === 5 ? gearShape.links : q === 8 ? termShape.links : link(p) })), { p: topo, links: link(topo, true) }];
   out[5].spin = gspin;
+  out[8].blink = blink;
   return out;
 }
 
@@ -325,9 +340,9 @@ export function createScene({ canvas, mobile, still, seq, layout }: Opts) {
     layouts = layout(x, m, wide);
   }
 
-  // flat formations (galaxy, topology) lean toward the viewer; flat upright ones (helm, gears) turn to face it
+  // flat formations (galaxy, topology) lean toward the viewer; flat upright ones (helm, gears, terminal) turn to face it
   const tilt = (s: number) => (s === 7 ? .45 : s === 9 ? .32 : 0);
-  const faces = (s: number) => (s === 0 || s === 5 ? 1 : 0);
+  const faces = (s: number) => (s === 0 || s === 5 || s === 8 ? 1 : 0);
   const wrap = (v: number) => v - TAU * Math.round(v / TAU);
   // where device i sits in a formation right now: gears turn around their centres
   const at = (sh: Shape, i: number, out: number[]) => {
@@ -344,7 +359,7 @@ export function createScene({ canvas, mobile, still, seq, layout }: Opts) {
     if (!still) time += dt;
     prog += still ? target - prog : (target - prog) * Math.min(1, dt * 3.2);
     const a = clamp(Math.floor(prog), 0, S.length - 1), b = clamp(a + 1, 0, S.length - 1), f = prog - a;
-    const SA = S[a], SB = S[b], lt = ease(clamp(f));
+    const SA = S[a], SB = S[b], lt = ease(clamp(f)), on = still || time % 1.1 < .6 ? 1 : .08;
     pSmooth.lerp(pointer, still ? 1 : Math.min(1, dt * 2.5));
     vel *= .92;
 
@@ -370,7 +385,8 @@ export function createScene({ canvas, mobile, still, seq, layout }: Opts) {
       dummy.position.set(cur[i3], cur[i3 + 1], cur[i3 + 2]);
       const sway = still ? 0 : Math.sin(time * .7 + meta[i4 + 1]) * .35;
       dummy.rotation.set(-world.rotation.x * .6 + .22 + fly * sp * 1.4, -world.rotation.y + sway + .35 + fly * sp * Math.PI, fly * .4 * sp);
-      dummy.scale.setScalar(meta[i4 + 2] * (1 + fly * .25));
+      const bl = (SA.blink?.[i] ? (1 - t) * (1 - on) : 0) + (SB.blink?.[i] ? t * (1 - on) : 0);
+      dummy.scale.setScalar(meta[i4 + 2] * (1 + fly * .25) * (1 - bl));
       dummy.updateMatrix(); meshes[kind[i]].setMatrixAt(slot[i], dummy.matrix);
     }
     for (const m of meshes) m.instanceMatrix.needsUpdate = true;
